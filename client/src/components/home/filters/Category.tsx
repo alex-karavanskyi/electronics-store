@@ -1,5 +1,3 @@
-import { motion } from 'framer-motion'
-
 import { useHomeProducts } from '@/shared/hooks/useProducts'
 import { FilterName, HandleFiltersFn } from './filterTypes'
 import CategorySkeleton from './CategorySkeleton'
@@ -20,65 +18,78 @@ const Category: React.FC<CategoryProps> = ({
   const categories = data?.categories ?? []
 
   return (
-    <nav className={styles.container}>
-      {error && (
-        <RequestError
-          message={
-            data === undefined
-              ? 'Unable to load categories. Please try again.'
-              : 'Could not refresh categories. Showing previously loaded categories.'
-          }
-          onRetry={() => {
-            void refetch()
-          }}
-          isRetrying={isFetching}
-          background={data !== undefined}
-        />
-      )}
-      {isPending ? (
-        <div
-          className={styles.loading}
-          role="status"
-          aria-label="Loading categories"
-        >
-          <span className={styles.loadingText}>Loading categories...</span>
-          <CategorySkeleton />
-        </div>
-      ) : !error && categories.length === 0 ? (
-        <p>No categories available.</p>
-      ) : (
-        categories.map(category => {
-          const isActive = selectedCategories.includes(category)
+    <fieldset className={styles.container}>
+      <legend className={styles.heading}>
+        <span className={styles.headingRow}>
+          Categories
+          <span
+            className={styles.count}
+            aria-label={`${selectedCategories.length} categories selected`}
+          >
+            {selectedCategories.length}
+          </span>
+        </span>
+      </legend>
+      <div className={styles.options}>
+        {error && (
+          <RequestError
+            message={
+              data === undefined
+                ? 'Unable to load categories. Please try again.'
+                : 'Could not refresh categories. Showing previously loaded categories.'
+            }
+            onRetry={() => {
+              void refetch()
+            }}
+            isRetrying={isFetching}
+            background={data !== undefined}
+          />
+        )}
+        {isPending ? (
+          <div
+            className={styles.loading}
+            role="status"
+            aria-label="Loading categories"
+          >
+            <span className={styles.loadingText}>Loading categories...</span>
+            <CategorySkeleton />
+          </div>
+        ) : !error && categories.length === 0 ? (
+          <p>No categories available.</p>
+        ) : (
+          categories.map(category => {
+            const isActive = selectedCategories.includes(category)
 
-          return (
-            <motion.label
-              className={[styles.categoryLabel, isActive ? styles.active : '']
-                .filter(Boolean)
-                .join(' ')}
-              key={category}
-              data-cy="category"
-              whileTap={{ scale: 0.95 }}
-            >
-              <input
-                className={styles.categoryInput}
-                type="checkbox"
-                checked={isActive}
-                onChange={() => handleFilters(FilterName.Category, category)}
-              />
-              <span
-                className={[
-                  styles.checkboxIndicator,
-                  isActive ? styles.active : '',
-                ]
+            return (
+              <label
+                className={[styles.categoryLabel, isActive ? styles.active : '']
                   .filter(Boolean)
                   .join(' ')}
-              />
-              <span className={styles.labelText}>{category}</span>
-            </motion.label>
-          )
-        })
-      )}
-    </nav>
+                key={category}
+                data-cy="category"
+              >
+                <input
+                  className={styles.categoryInput}
+                  type="checkbox"
+                  checked={isActive}
+                  onChange={() => handleFilters(FilterName.Category, category)}
+                />
+                <span
+                  aria-hidden="true"
+                  className={[
+                    styles.checkboxIndicator,
+                    isActive ? styles.active : '',
+                  ]
+                    .filter(Boolean)
+                    .join(' ')}
+                />
+                <span className={styles.labelText}>{category}</span>
+              </label>
+            )
+          })
+        )}
+      </div>
+    </fieldset>
   )
 }
 

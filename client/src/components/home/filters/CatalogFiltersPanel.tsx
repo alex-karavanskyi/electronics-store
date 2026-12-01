@@ -5,7 +5,6 @@ import type {
 } from './filterTypes'
 
 import Filters from './Filters'
-import Category from './Category'
 import styles from '../CatalogSection.module.scss'
 
 type CatalogFiltersPanelProps = {
@@ -19,13 +18,9 @@ const CatalogFiltersPanel = ({
   handleFilters,
   handleClearButton,
 }: CatalogFiltersPanelProps) => (
-  <aside className={styles.filterPanel}>
-    <h4 className={styles.panelHeading}>Refine your search</h4>
-    <Category
-      selectedCategories={filters.category}
-      handleFilters={handleFilters}
-    />
+  <aside className={styles.filterPanel} aria-label="Product filters">
     <Filters
+      category={filters.category}
       price={filters.price}
       minPrice={filters.minPrice}
       min_price={filters.min_price}

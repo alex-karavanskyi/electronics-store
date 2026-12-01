@@ -11,7 +11,9 @@ interface ClearButtonProps {
 const ClearButton: React.FC<ClearButtonProps> = ({ handleClearButton }) => {
   const [clicked, setClicked] = useState(false)
 
-  const animationTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
+  const animationTimer = useRef<ReturnType<typeof setTimeout> | undefined>(
+    undefined
+  )
 
   useEffect(() => {
     return () => clearTimeout(animationTimer.current)
@@ -36,7 +38,7 @@ const ClearButton: React.FC<ClearButtonProps> = ({ handleClearButton }) => {
           .join(' ')}
         onClick={handleClick}
       >
-        clear filters
+        Reset all
       </button>
     </div>
   )

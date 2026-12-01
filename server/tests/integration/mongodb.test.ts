@@ -1572,6 +1572,11 @@ test('MongoDB catalog matches existing filters, global bounds, stable sorts and 
       for (const query of [
         '',
         'text=phONe',
+        'text=oNe',
+        'text=%5Bx%5D',
+        'text=.*',
+        'text=%20%20phONe%20%20',
+        'text=%20%20',
         'text=Phone%20%5Bx%5D',
         'text=phone.*',
         'text=%00',

@@ -27,7 +27,7 @@ export async function readMongoCatalog(
   const filter = {
     ...visible,
     ...(text
-      ? { name: { $regex: '^' + escapeRegex(text), $options: 'i' } }
+      ? { name: { $regex: escapeRegex(text), $options: 'i' } }
       : {}),
     // Regex equality stays exact even when name sorting uses ICU collation.
     ...(categories.length

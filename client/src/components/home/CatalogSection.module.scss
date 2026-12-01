@@ -64,21 +64,13 @@
 .filterPanel {
   display: flex;
   flex-direction: column;
-  gap: 1rem;
-  padding: 1.25rem;
+  padding: 1.5rem;
   border: 1px solid var(--line);
   border-radius: 1.25rem;
-  background: var(--surface-glass);
-  box-shadow: 0 16px 40px rgb(16, 42, 53, 0.06);
-  backdrop-filter: blur(12px);
+  background: var(--surface);
+  box-shadow: 0 12px 32px var(--panel-shadow);
   position: sticky;
   top: calc(var(--navbar-height) + 1rem);
-}
-
-.panelHeading {
-  color: var(--ink);
-  font-size: 1.4rem;
-  text-align: left;
 }
 
 .productsPanel {

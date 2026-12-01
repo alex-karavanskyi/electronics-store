@@ -1,120 +1,134 @@
-@use '../../../shared/styles' as shared;
+﻿.container {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
 
-.container {
+.heading {
+  width: 100%;
+  margin-bottom: 0.75rem;
+  padding: 0;
+  color: var(--ink);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.headingRow {
   display: flex;
-  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
   gap: 0.75rem;
-  padding-top: 1rem;
-
-  @include shared.from(shared.$tablet) {
-    justify-content: center;
-  }
 }
 
-.categoryLabel {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  color: var(--ink-soft);
-  font: 600 0.9rem var(--font-main);
-  border-radius: 1rem;
-  cursor: pointer;
-  transition: color 0.25s ease;
-
-  &:hover {
-    color: var(--accent-text);
-  }
-
-  &.active:hover {
-    color: var(--accent-text);
-  }
+.count {
+  display: grid;
+  place-items: center;
+  min-width: 1.4rem;
+  min-height: 1.4rem;
+  padding: 0 0.3rem;
+  border-radius: 0.375rem;
+  background: var(--filter-selected);
+  color: var(--accent-text);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
 }
 
-.categoryInput {
-  position: absolute;
-  opacity: 0;
-  pointer-events: none;
-}
-
-.checkboxIndicator {
-  flex-shrink: 0;
-  width: 1.1rem;
-  height: 1.1rem;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  border: 2px solid var(--clr-grey-4);
-
-  border-radius: 0.4rem;
-
-  background-color: transparent;
-
-  box-shadow: none;
-
-  transition:
-    background-color 0.25s ease,
-    border-color 0.25s ease,
-    box-shadow 0.25s ease,
-    transform 0.2s ease;
-}
-
-.categoryLabel:hover .checkboxIndicator {
-  border-color: var(--accent-text);
-  transform: scale(1.05);
-}
-
-.checkboxIndicator::after {
-  content: '';
-  width: 0.45rem;
-  height: 0.25rem;
-
-  border-left: 2px solid var(--text-on-accent);
-  border-bottom: 2px solid var(--text-on-accent);
-
-  opacity: 0;
-  transform: rotate(-45deg) scale(0);
-
-  transition:
-    opacity 0.2s ease,
-    transform 0.2s ease;
-}
-
-.checkboxIndicator.active {
-  border: 2px solid var(--clr-primary-5);
-
-  background-color: var(--accent-text);
-
-  box-shadow: 0 0 0 6px rgb(255, 104, 10, 0.15);
-
-  &::after {
-    opacity: 1;
-    transform: rotate(-45deg) scale(1);
-  }
-}
-
-.labelText {
-  text-transform: capitalize;
-}
-
-.categoryInput:focus-visible + .checkboxIndicator {
-  outline: 2px solid var(--clr-primary-5);
-  outline-offset: 3px;
-}
-
+.options,
 .loading {
   display: flex;
   flex-direction: column;
-  gap: inherit;
+  gap: 0.25rem;
 }
 
+.categoryLabel {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  min-height: 44px;
+  padding: 0.6rem 0.7rem;
+  border-radius: 0.5625rem;
+  color: var(--ink-soft);
+  font: 400 0.875rem / 1.5 var(--font-main);
+  cursor: pointer;
+
+  @media (hover: hover) {
+    &:hover {
+      background: var(--filter-surface);
+      color: var(--ink);
+    }
+  }
+
+  &.active {
+    background: var(--filter-selected);
+    color: var(--ink);
+    font-weight: 600;
+  }
+}
+
+.categoryInput,
 .loadingText {
   position: absolute;
   width: 1px;
   height: 1px;
+  margin: -1px;
   padding: 0;
   overflow: hidden;
+  border: 0;
   clip-path: inset(50%);
   white-space: nowrap;
+}
+
+.checkboxIndicator {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 1.1rem;
+  height: 1.1rem;
+  border: 1.5px solid var(--control-border);
+  border-radius: 0.25rem;
+  background: var(--surface);
+
+  &::after {
+    content: '';
+    width: 0.45rem;
+    height: 0.25rem;
+    border-left: 2px solid var(--filter-check);
+    border-bottom: 2px solid var(--filter-check);
+    opacity: 0;
+    transform: translateY(-1px) rotate(-45deg);
+  }
+
+  &.active {
+    border-color: var(--accent-text);
+    background: var(--accent-text);
+
+    &::after {
+      opacity: 1;
+    }
+  }
+}
+
+.labelText {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  text-transform: capitalize;
+}
+
+.categoryInput:focus-visible + .checkboxIndicator {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+@media (forced-colors: active) {
+  .checkboxIndicator.active {
+    border-color: Highlight;
+    background: Highlight;
+    forced-color-adjust: none;
+
+    &::after {
+      border-color: HighlightText;
+    }
+  }
 }

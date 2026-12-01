@@ -1,4 +1,4 @@
-﻿import { useState } from 'react'
+﻿import { useId, useState } from 'react'
 import * as Slider from '@radix-ui/react-slider'
 import { FilterFields, FilterName, HandleFiltersFn } from './filterTypes'
 import { formatPrice } from '@/shared/utils/formatPrice'
@@ -18,6 +18,7 @@ const Price: React.FC<PriceProps> = ({
   max_price,
   handleFilters,
 }) => {
+  const id = useId()
   const upper = Math.max(min_price, Math.min(max_price, price))
   const lower = Math.max(min_price, Math.min(upper, minPrice ?? min_price))
   const [draft, setDraft] = useState<{
@@ -57,32 +58,41 @@ const Price: React.FC<PriceProps> = ({
   ] as const
 
   return (
-    <div className={styles.container} role="group" aria-label="Price range">
+    <fieldset className={styles.container}>
+      <legend className={styles.heading}>
+        <span className={styles.headingRow}>
+          Price range<span className={styles.currency}>USD</span>
+        </span>
+      </legend>
       <div className={styles.fields}>
         {bounds.map((bound, index) => (
           <div className={styles.field} key={bound.name}>
-            {index === 1 && (
-              <span className={styles.separator} aria-hidden="true">
-                –
+            <label htmlFor={`${id}-${bound.name}`}>
+              {index === 0 ? 'From' : 'To'}
+            </label>
+            <div className={styles.inputWrap}>
+              <span className={styles.symbol} aria-hidden="true">
+                $
               </span>
-            )}
-            <input
-              type="number"
-              inputMode="decimal"
-              aria-label={bound.label}
-              min={bound.min}
-              max={bound.max}
-              step="any"
-              value={draft?.name === bound.name ? draft.value : bound.value}
-              onChange={event =>
-                setDraft({ name: bound.name, value: event.target.value })
-              }
-              onBlur={event => commit(bound.name, event.target.value)}
-              onKeyDown={event => {
-                if (event.key === 'Enter') event.currentTarget.blur()
-                if (event.key === 'Escape') setDraft(null)
-              }}
-            />
+              <input
+                id={`${id}-${bound.name}`}
+                type="number"
+                inputMode="decimal"
+                aria-label={`${bound.label} (${index === 0 ? 'From' : 'To'})`}
+                min={bound.min}
+                max={bound.max}
+                step="any"
+                value={draft?.name === bound.name ? draft.value : bound.value}
+                onChange={event =>
+                  setDraft({ name: bound.name, value: event.target.value })
+                }
+                onBlur={event => commit(bound.name, event.target.value)}
+                onKeyDown={event => {
+                  if (event.key === 'Enter') event.currentTarget.blur()
+                  if (event.key === 'Escape') setDraft(null)
+                }}
+              />
+            </div>
           </div>
         ))}
       </div>
@@ -123,7 +133,11 @@ const Price: React.FC<PriceProps> = ({
           />
         ))}
       </Slider.Root>
-    </div>
+      <div className={styles.bounds} aria-hidden="true">
+        <span>{formatPrice(min_price)}</span>
+        <span>{formatPrice(max_price)}</span>
+      </div>
+    </fieldset>
   )
 }
 

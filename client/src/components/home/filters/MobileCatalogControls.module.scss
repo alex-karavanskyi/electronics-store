@@ -19,11 +19,11 @@
 .mobileFiltersToggle {
   min-block-size: 44px;
   min-inline-size: 44px;
-  background-color: #111;
-  color: #fff;
+  background-color: var(--button-background);
+  color: var(--button-text);
   padding: 0.5rem 1rem;
   border: none;
-  border-radius: 5px;
+  border-radius: 0.625rem;
   cursor: pointer;
 }
 
@@ -98,12 +98,25 @@
 
   &.right {
     right: 0;
+    background: var(--surface);
+    color: var(--ink);
+    border-left: 1px solid var(--line);
 
-    --filter-label-color: rgb(255, 255, 255, 0.88);
-  }
+    .closeButton {
+      border-color: var(--control-border);
+      border-radius: 0.625rem;
+      background: var(--filter-surface);
+      color: var(--ink);
 
-  &.right label {
-    color: rgb(255, 255, 255, 0.88);
+      &:hover {
+        border-color: var(--accent-text);
+        background: var(--surface-hover);
+      }
+
+      &:focus-visible {
+        outline-color: var(--focus-ring);
+      }
+    }
   }
 
   &.left {

@@ -3,10 +3,7 @@ import { useState } from 'react'
 import { HiOutlineXMark } from 'react-icons/hi2'
 import type { Sorting } from '@/shared/filters/productFilters'
 
-import ClearButton from './ClearButton'
-import Price from './Price'
-import Search from './Search'
-import Category from './Category'
+import Filters from './Filters'
 import Sort from './Sort'
 import {
   FilterFields,
@@ -80,19 +77,15 @@ const MobileCatalogControls: React.FC<MobileCatalogControlsProps> = ({
               Close filters
               <HiOutlineXMark aria-hidden="true" focusable="false" />
             </button>
-            <Category
-              selectedCategories={category}
-              handleFilters={handleFilters}
-            />
-            <Search handleFilters={handleFilters} />
-            <Price
+            <Filters
+              category={category}
               price={price}
               minPrice={minPrice}
               min_price={min_price}
               max_price={max_price}
               handleFilters={handleFilters}
+              handleClearButton={handleClearButton}
             />
-            <ClearButton handleClearButton={handleClearButton} />
           </div>
         </Modal>
       )}

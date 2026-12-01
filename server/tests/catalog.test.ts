@@ -15,6 +15,21 @@ const products = Array.from({ length: 14 }, (_, i) => ({
   images: [],
 }))
 
+for (const text of ['01', 'oNe 01', '  Phone 01  ']) {
+  test(`catalog finds a product by name fragment: ${JSON.stringify(text)}`, () => {
+    const result = selectCatalog(products, new URLSearchParams({ text }))
+    assert.deepEqual(result.items, [products[1]])
+    assert.equal(result.total, 1)
+  })
+}
+
+test('whitespace-only search does not filter the catalog', () => {
+  assert.equal(
+    selectCatalog(products, new URLSearchParams({ text: '   ' })).total,
+    14
+  )
+})
+
 test('MongoDB catalog fails closed when disconnected', async () => {
   await assert.rejects(
     createMongoProductsService().catalog(new URLSearchParams()),

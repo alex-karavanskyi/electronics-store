@@ -83,7 +83,7 @@ describe('Standalone Vite storefront', () => {
     cy.location('search').should('eq', '')
     cy.clock()
     cy.get('input[type="search"]').type('Laptop', { delay: 0 })
-    cy.contains('button', /clear filters/i).click()
+    cy.contains('button', /Reset all/i).click()
     cy.tick(100)
     cy.get('input[type="search"]').should('have.value', '')
     cy.tick(600)
@@ -169,7 +169,7 @@ describe('Standalone Vite storefront', () => {
       .and('contain', 'Phone 01')
     cy.get('select[name="sort"]').select('price-highest')
     cy.wait('@catalog').its('request.query.sort').should('eq', 'price-highest')
-    cy.contains('button', /clear filters/i).click()
+    cy.contains('button', /Reset all/i).click()
     cy.wait('@catalog')
     cy.location('search').should('eq', '?campaign=sale')
     cy.get('input[type="search"]').should('have.value', '')
@@ -348,11 +348,11 @@ describe('Accessible controls and modal interactions', () => {
     cy.get('[role="slider"][aria-label="Maximum price"]').focus()
     cy.press(Cypress.Keyboard.Keys.LEFT)
     cy.wait('@catalog').its('request.query.price').should('eq', '69')
-    cy.get('input[type="number"][aria-label="Minimum price"]').should(
+    cy.get('input[type="number"][aria-label^="Minimum price"]').should(
       'have.value',
       '31'
     )
-    cy.get('input[type="number"][aria-label="Maximum price"]').should(
+    cy.get('input[type="number"][aria-label^="Maximum price"]').should(
       'have.value',
       '69'
     )
@@ -371,14 +371,17 @@ describe('Accessible controls and modal interactions', () => {
     cy.press(Cypress.Keyboard.Keys.TAB)
     cy.focused().should('have.attr', 'aria-label', 'Clear search')
     cy.press(Cypress.Keyboard.Keys.TAB)
+    cy.focused().should('have.attr', 'type', 'checkbox')
+    cy.press(Cypress.Keyboard.Keys.TAB)
+    cy.focused().should('have.attr', 'type', 'checkbox')
+    cy.press(Cypress.Keyboard.Keys.TAB)
+    cy.focused().should('have.attr', 'aria-label', 'Minimum price (From)')
+    cy.press(Cypress.Keyboard.Keys.TAB)
+    cy.focused().should('have.attr', 'aria-label', 'Maximum price (To)')
+    cy.press(Cypress.Keyboard.Keys.TAB)
     cy.focused().should('have.attr', 'aria-label', 'Minimum price')
     cy.press(Cypress.Keyboard.Keys.TAB)
     cy.focused().should('have.attr', 'aria-label', 'Maximum price')
-    cy.press(Cypress.Keyboard.Keys.TAB)
-    cy.focused().should('have.attr', 'aria-label', 'Minimum price')
-    cy.press(Cypress.Keyboard.Keys.TAB)
-    cy.focused().should('have.attr', 'aria-label', 'Maximum price')
-    cy.press(Cypress.Keyboard.Keys.TAB)
     cy.press(Cypress.Keyboard.Keys.TAB)
     cy.focused().should('have.text', 'Close filters')
     cy.press(Cypress.Keyboard.Keys.ESC)

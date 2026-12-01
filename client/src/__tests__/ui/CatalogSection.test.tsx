@@ -85,7 +85,9 @@ it.each([false, true])(
       'href',
       '/?page=2'
     )
-    expect(screen.queryByText('Refine your search') !== null).toBe(!isMobile)
+    expect(screen.queryByRole('heading', { name: 'Filters' }) !== null).toBe(
+      !isMobile
+    )
     expect(
       screen.queryByRole('group', { name: 'View mode toggle' }) !== null
     ).toBe(!isMobile)

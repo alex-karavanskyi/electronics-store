@@ -31,7 +31,7 @@ export function parseCatalogParams(params: URLSearchParams) {
     requestedPage: pageResult.success ? pageResult.data : 1,
     pageSize: pageSizeResult.success ? pageSizeResult.data : DEFAULT_PAGE_SIZE,
     sort: sortSchema.parse(params.get('sort')),
-    text: (params.get('text') ?? '').toLowerCase(),
+    text: (params.get('text') ?? '').trim().toLowerCase(),
     categories: params.getAll('category').filter(Boolean),
   }
 }
@@ -50,7 +50,7 @@ export function selectCatalog(products: Product[], params: URLSearchParams) {
   const filteredProducts = products
     .filter(
       product =>
-        (!text || product.name.toLowerCase().startsWith(text)) &&
+        (!text || product.name.toLowerCase().includes(text)) &&
         (!categories.length || categories.includes(product.category)) &&
         (minPrice === null || product.price >= minPrice) &&
         (maxPrice === null || product.price <= maxPrice)

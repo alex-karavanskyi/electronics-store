@@ -12,7 +12,7 @@ afterEach(() => {
 it('keeps the animation active until the latest click timer finishes', () => {
   const resetFilters = jest.fn()
   render(<ClearButton handleClearButton={resetFilters} />)
-  const button = screen.getByRole('button', { name: 'clear filters' })
+  const button = screen.getByRole('button', { name: 'Reset all' })
 
   fireEvent.click(button)
   act(() => jest.advanceTimersByTime(200))
@@ -31,7 +31,7 @@ it('cancels the pending animation timer on unmount in StrictMode', () => {
       <ClearButton handleClearButton={() => {}} />
     </StrictMode>
   )
-  fireEvent.click(screen.getByRole('button', { name: 'clear filters' }))
+  fireEvent.click(screen.getByRole('button', { name: 'Reset all' }))
   expect(jest.getTimerCount()).toBe(1)
 
   unmount()

@@ -37,11 +37,15 @@ export const useProductSearch = (handleFilters: HandleFiltersFn) => {
     applySearchDebounced(value)
   }
 
-  const clearSearch = () => {
+  const resetSearchDraft = () => {
     applySearchDebounced.cancel()
     setText('')
+  }
+
+  const clearSearch = () => {
+    resetSearchDraft()
     handleFilters(FilterName.Text, '')
   }
 
-  return { text, changeText, clearSearch }
+  return { text, changeText, clearSearch, resetSearchDraft }
 }

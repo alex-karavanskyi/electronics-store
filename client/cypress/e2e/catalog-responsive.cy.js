@@ -59,3 +59,74 @@ describe('Responsive catalog layout', () => {
     })
   }
 })
+
+describe('Filter panel themes and sizing', () => {
+  for (const theme of ['light', 'dark']) {
+    for (const width of [320, 1280]) {
+      it(`keeps filters readable in ${theme} at ${width}px`, () => {
+        cy.viewport(width, 900)
+        cy.intercept('GET', '**/api/products/home', {
+          ...homeData([product]),
+          categories: [
+            'phones',
+            'laptops',
+            'headphones',
+            'VeryLongCategoryNameWithoutSpaces1234567890',
+          ],
+        })
+        cy.intercept('GET', '**/api/products/catalog*', {
+          items: [product],
+          total: 1,
+          page: 1,
+          pageSize: 6,
+          min_price: 0,
+          max_price: 99999,
+        }).as('catalog')
+        cy.visit('/?category=phones&minPrice=200&price=99999', {
+          onBeforeLoad(win) {
+            win.localStorage.setItem('volt_theme', theme)
+          },
+        })
+        cy.wait('@catalog')
+        cy.get('html').should('have.attr', 'data-theme', theme)
+        if (width === 320) cy.contains('button', /^Filters$/).click()
+        const selector =
+          width === 320
+            ? '[class*="sidebarContent"][class*="right"]'
+            : 'aside[aria-label="Product filters"]'
+        cy.get(selector).as('filters').scrollIntoView().should('be.visible')
+        cy.get('@filters').should(panel => {
+          const element = panel[0]
+          expect(element.scrollWidth).to.be.at.most(element.clientWidth + 1)
+          const bounds = element.getBoundingClientRect()
+          expect(bounds.left).to.be.at.least(0)
+          expect(bounds.right).to.be.at.most(width)
+          const style =
+            element.ownerDocument.defaultView.getComputedStyle(element)
+          expect(style.backgroundColor).to.equal(
+            theme === 'light' ? 'rgb(255, 255, 255)' : 'rgb(28, 41, 48)'
+          )
+          for (const input of element.querySelectorAll(
+            'input[type="search"], input[type="number"]'
+          )) {
+            const field = input.getBoundingClientRect()
+            expect(field.left).to.be.at.least(bounds.left)
+            expect(field.right).to.be.at.most(bounds.right)
+            const control =
+              element.ownerDocument.defaultView.getComputedStyle(input)
+            expect(control.color).to.equal(
+              theme === 'light' ? 'rgb(23, 33, 43)' : 'rgb(237, 242, 244)'
+            )
+          }
+        })
+        cy.get('@filters')
+          .find('input[aria-label^="Maximum price"]')
+          .should('have.value', '99999')
+        cy.screenshot(`filters-${theme}-${width}`, { capture: 'viewport' })
+        cy.get('@filters').contains('button', 'Reset all').click()
+        cy.location('search').should('eq', '')
+        cy.get('@filters').contains('All products').should('be.visible')
+      })
+    }
+  }
+})

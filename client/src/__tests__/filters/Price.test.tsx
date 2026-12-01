@@ -14,11 +14,11 @@ it('provides editable bounds and two accessible slider handles', () => {
     />
   )
   expect(screen.getAllByRole('slider')).toHaveLength(2)
-  const minimum = screen.getByRole('spinbutton', { name: 'Minimum price' })
+  const minimum = screen.getByRole('spinbutton', { name: /Minimum price/ })
   fireEvent.change(minimum, { target: { value: '30' } })
   fireEvent.blur(minimum)
   expect(handleFilters).toHaveBeenCalledWith('minPrice', 30)
-  const maximum = screen.getByRole('spinbutton', { name: 'Maximum price' })
+  const maximum = screen.getByRole('spinbutton', { name: /Maximum price/ })
   fireEvent.change(maximum, { target: { value: '5' } })
   fireEvent.blur(maximum)
   expect(handleFilters).toHaveBeenCalledWith('price', 10)
@@ -43,20 +43,20 @@ it('updates both bounds with the keyboard without losing the other bound', async
   }
   const user = userEvent.setup()
   render(<Example />)
-  screen.getByRole('slider', { name: 'Minimum price' }).focus()
+  screen.getByRole('slider', { name: /Minimum price/ }).focus()
   await user.keyboard('{ArrowRight}')
-  expect(screen.getByRole('spinbutton', { name: 'Minimum price' })).toHaveValue(
+  expect(screen.getByRole('spinbutton', { name: /Minimum price/ })).toHaveValue(
     31
   )
-  expect(screen.getByRole('spinbutton', { name: 'Maximum price' })).toHaveValue(
+  expect(screen.getByRole('spinbutton', { name: /Maximum price/ })).toHaveValue(
     70
   )
-  screen.getByRole('slider', { name: 'Maximum price' }).focus()
+  screen.getByRole('slider', { name: /Maximum price/ }).focus()
   await user.keyboard('{ArrowLeft}')
-  expect(screen.getByRole('spinbutton', { name: 'Maximum price' })).toHaveValue(
+  expect(screen.getByRole('spinbutton', { name: /Maximum price/ })).toHaveValue(
     69
   )
-  expect(screen.getByRole('spinbutton', { name: 'Minimum price' })).toHaveValue(
+  expect(screen.getByRole('spinbutton', { name: /Minimum price/ })).toHaveValue(
     31
   )
 })
@@ -73,11 +73,11 @@ it('does not change a range with a single available price', async () => {
       handleFilters={handleFilters}
     />
   )
-  const minimum = screen.getByRole('slider', { name: 'Minimum price' })
+  const minimum = screen.getByRole('slider', { name: /Minimum price/ })
   minimum.focus()
   await user.keyboard('{ArrowRight}')
   expect(handleFilters).not.toHaveBeenCalled()
-  expect(screen.getByRole('spinbutton', { name: 'Minimum price' })).toHaveValue(
+  expect(screen.getByRole('spinbutton', { name: /Minimum price/ })).toHaveValue(
     10
   )
 })

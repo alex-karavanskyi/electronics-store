@@ -286,7 +286,7 @@ it('keeps search draft local, preserves focus on commit and resets only owned UR
   await waitFor(() =>
     expect(screen.getByTestId('location')).toHaveTextContent('sort=name-z')
   )
-  fireEvent.click(screen.getByRole('button', { name: /clear filters/i }))
+  fireEvent.click(screen.getByRole('button', { name: 'Reset all' }))
   await waitFor(() =>
     expect(screen.getByTestId('location')).toHaveTextContent(
       /^\/\?campaign=sale$/
