@@ -41,7 +41,10 @@ const ChatMessages = ({
           <strong>Get to know this product</strong>
           <p>Explore the details and find out if it fits your needs.</p>
           {onSuggestion && (
-            <div className={styles.suggestions} aria-label="Suggested questions">
+            <div
+              className={styles.suggestions}
+              aria-label="Suggested questions"
+            >
               {[
                 ['Key features', 'What are the key features of this product?'],
                 ['Best for', 'Who is this product best suited for?'],

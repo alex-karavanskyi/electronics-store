@@ -66,8 +66,8 @@ export default function CheckoutOrder({
         </p>
         {submitted && (
           <p className={styles.notice} role="status">
-            Your details are ready. This is a demo checkout; no order has
-            been placed.
+            Your details are ready. This is a demo checkout; no order has been
+            placed.
           </p>
         )}
       </div>

@@ -25,7 +25,12 @@ it('restores the saved order if persistence fails', () => {
   const favoriteIds = ['a', 'b']
   const { result, rerender } = renderHook(
     ({ error }: { error: Error | null }) =>
-      useFavoriteOrder({ favoriteIds, canWrite: true, error, setFavoriteOrder: () => {} }),
+      useFavoriteOrder({
+        favoriteIds,
+        canWrite: true,
+        error,
+        setFavoriteOrder: () => {},
+      }),
     { initialProps: { error: null as Error | null } }
   )
   act(() => result.current.prepareDrag())

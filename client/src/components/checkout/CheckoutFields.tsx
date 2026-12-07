@@ -9,7 +9,10 @@ interface CheckoutFieldsProps {
   errors: FieldErrors<CheckoutFormData>
 }
 
-export default function CheckoutFields({ register, errors }: CheckoutFieldsProps) {
+export default function CheckoutFields({
+  register,
+  errors,
+}: CheckoutFieldsProps) {
   return (
     <div className={styles.form}>
       <CheckoutSection number="01" title="Contact details" initiallyOpen>
@@ -117,8 +120,8 @@ export default function CheckoutFields({ register, errors }: CheckoutFieldsProps
         )}
       </CheckoutSection>
       <label className={styles.callback}>
-        <input type="checkbox" {...register('callback')} /> Call me to confirm my
-        order
+        <input type="checkbox" {...register('callback')} /> Call me to confirm
+        my order
       </label>
     </div>
   )

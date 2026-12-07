@@ -1,4 +1,3 @@
-
 import styles from './Loading.module.scss'
 
 const Loading = () => {

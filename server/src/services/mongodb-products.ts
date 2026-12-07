@@ -44,19 +44,31 @@ export function createMongoProductsService({
   ): Promise<T> {
     const startedAt = performance.now()
     let phase: 'readiness' | 'operation' = 'readiness'
+    let onAbort: (() => void) | undefined
     try {
       await waitForDatabase(signal)
       signal?.throwIfAborted()
       phase = 'operation'
-      return await operation()
+      if (!signal) return await operation()
+      const cancelled = new Promise<never>((_, reject) => {
+        onAbort = () =>
+          reject(new DOMException('Product request cancelled', 'AbortError'))
+        signal.addEventListener('abort', onAbort, { once: true })
+      })
+      // Keep forwarding the signal to the driver, but do not make the caller
+      // wait for socket cleanup. The race also handles a late driver rejection.
+      return await Promise.race([operation(), cancelled])
     } catch (error) {
-      if (signal?.aborted) throw signal.reason
+      if (signal?.aborted)
+        throw new DOMException('Product request cancelled', 'AbortError')
       if (
         !signal?.aborted &&
         !(error instanceof HttpError && error.status < 500)
       )
         logDatabaseFailure(error, name, startedAt, database.readyState, phase)
       throw databaseError(error)
+    } finally {
+      if (onAbort) signal?.removeEventListener('abort', onAbort)
     }
   }
   const writeFilter = (id: string, actor: ProductActor) =>

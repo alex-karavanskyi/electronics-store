@@ -8,7 +8,9 @@ jest.mock('@/components/home', () => ({
   MobileCatalogControlsContainer: jest.fn(() => (
     <div data-testid="product-controls">MobileCatalogControlsContainer</div>
   )),
-  CatalogSection: jest.fn(() => <div data-testid="product-list">CatalogSection</div>),
+  CatalogSection: jest.fn(() => (
+    <div data-testid="product-list">CatalogSection</div>
+  )),
 }))
 
 describe('HomePage', () => {

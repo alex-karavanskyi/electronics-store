@@ -32,16 +32,16 @@ Authentication uses `@clerk/express`. Configure `CLERK_PUBLISHABLE_KEY` and `CLE
 
 `GET /api/me` requires a valid session and returns `{ userId, role }`. `requireUser` and `requireAdmin` in `src/middleware/auth.ts` return JSON 401/403, use only verified session claims, and set private/no-store caching. Product POST requires a signed-in user; PATCH/DELETE atomically require the owner or Admin; see [CRUD contract](../docs/products-crud.md). CORS permits bearer Authorization and GET/POST/PUT/PATCH/DELETE/OPTIONS for configured origins; those origins also define Clerk `authorizedParties`.
 
-| Method | Endpoint              | Response                                       |
-| ------ | --------------------- | ---------------------------------------------- |
-| GET    | /api/health           | Process liveness, not an upstream health check |
-| GET    | /api/products         | Product array                                  |
-| GET    | /api/products/catalog | Filtered and paginated catalog                 |
-| GET    | /api/products/:id     | Product or 404                                 |
-| POST   | /api/products         | Signed-in user: 201 + created Product          |
+| Method | Endpoint              | Response                                        |
+| ------ | --------------------- | ----------------------------------------------- |
+| GET    | /api/health           | Process liveness, not an upstream health check  |
+| GET    | /api/products         | Product array                                   |
+| GET    | /api/products/catalog | Filtered and paginated catalog                  |
+| GET    | /api/products/:id     | Product or 404                                  |
+| POST   | /api/products         | Signed-in user: 201 + created Product           |
 | PATCH  | /api/products/:id     | Owner/Admin: updated Product; 403/404 on denial |
 | DELETE | /api/products/:id     | Owner/Admin: 204 without body; 403/404          |
-| POST   | /api/chat             | AI SDK UI message SSE stream                   |
+| POST   | /api/chat             | AI SDK UI message SSE stream                    |
 
 The `/api/health` handler returns `{ status: 'ok' }` without querying MongoDB or OpenAI. The Node server connects to MongoDB before listening. On Vercel, every route, including health, first passes through application initialization: a failed initial database connection returns 503. Once initialized, health does not detect a later database outage. It is not a complete dependency health check.
 

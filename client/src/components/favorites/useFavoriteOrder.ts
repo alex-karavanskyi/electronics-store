@@ -14,9 +14,11 @@ export function useFavoriteOrder({
   error,
   setFavoriteOrder,
 }: Options) {
-  const [drag, setDrag] = useState<{ base: string[]; order: string[]; error: unknown } | null>(
-    null
-  )
+  const [drag, setDrag] = useState<{
+    base: string[]
+    order: string[]
+    error: unknown
+  } | null>(null)
   const isCurrent = drag?.base === favoriteIds && drag.error === error
   const order = isCurrent ? drag.order : favoriteIds
   const prepareDrag = () => {
@@ -40,6 +42,7 @@ export function useFavoriteOrder({
     prepareDrag,
     finishDrag,
     move,
-    previewOrder: (ids: string[]) => setDrag({ base: favoriteIds, order: ids, error }),
+    previewOrder: (ids: string[]) =>
+      setDrag({ base: favoriteIds, order: ids, error }),
   }
 }

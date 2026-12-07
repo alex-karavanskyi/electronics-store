@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
+import { getEventListeners } from 'node:events'
 import * as diagnostics from '../src/config/database.js'
 import { createMongoProductsService } from '../src/services/mongodb-products.js'
 import { getProductModel } from '../src/models/product.js'
@@ -57,12 +58,65 @@ test('a product read cancelled while waiting never reaches MongoDB', async t => 
   const reason = new Error('cancelled by caller')
   const failed = assert.rejects(
     createMongoProductsService().list(controller.signal),
-    error => error === reason
+    { name: 'AbortError', message: 'Product request cancelled' }
   )
   controller.abort(reason)
   await failed
   assert.equal(find.mock.callCount(), 0)
   assert.equal(log.mock.callCount(), 0)
+})
+
+test('cancellation settles before a slow query and handles its late rejection', async t => {
+  const log = t.mock.method(console, 'error', () => {})
+  Object.defineProperty(diagnostics.database, 'readyState', {
+    value: 1,
+    configurable: true,
+  })
+  const controller = new AbortController()
+  const model = getProductModel(diagnostics.database)
+  const query = model.find({})
+  let rejectQuery!: (error: Error) => void
+  let queryStarted!: () => void
+  const started = new Promise<void>(resolve => {
+    queryStarted = resolve
+  })
+  const pending = new Promise<never>((_, reject) => {
+    rejectQuery = reject
+  })
+  let timeout: ReturnType<typeof setTimeout> | undefined
+  t.mock.method(model, 'find', () => query)
+  t.mock.method(query, 'exec', () => {
+    queryStarted()
+    return pending
+  })
+  try {
+    const result = createMongoProductsService().list(controller.signal)
+    const rejected = assert.rejects(result, {
+      name: 'AbortError',
+      message: 'Product request cancelled',
+    })
+    await started
+    assert.equal(query.getOptions().signal, controller.signal)
+    controller.abort(new Error('private cancellation details'))
+    // This must settle while the driver operation is still pending.
+    await Promise.race([
+      rejected,
+      new Promise((_, reject) => {
+        timeout = setTimeout(
+          () => reject(new Error('Cancellation waited for the query')),
+          500
+        )
+      }),
+    ])
+    assert.equal(getEventListeners(controller.signal, 'abort').length, 0)
+    rejectQuery(new Error('late private driver failure'))
+    await new Promise(resolve => setImmediate(resolve))
+    assert.equal(log.mock.callCount(), 0)
+  } finally {
+    clearTimeout(timeout)
+    rejectQuery(new Error('test cleanup'))
+    Reflect.deleteProperty(diagnostics.database, 'readyState')
+  }
 })
 
 test('disconnected product writes log operation and state without product or user data', async t => {
