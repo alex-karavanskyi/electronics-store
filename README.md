@@ -3,6 +3,9 @@
 See [CI/CD](CI-CD.md) for automated checks, main branch protection, Vercel release
 gating and rollback instructions.
 
+Before merging a pull request into `main`, confirm that the `CI Required` check
+has passed for its latest changes.
+
 React + TypeScript + Vite frontend in [client/](client/README.md), Express + TypeScript REST API in [server/](server/README.md). Each application has its own package and lockfile; the root only orchestrates commands. Use Node.js 26.13.0 LTS and npm 12.2.2, as recorded in `.nvmrc`, `.node-version` and the package manifests. Select this toolchain per project; a global Node.js upgrade is not required.
 
 ## Setup and development

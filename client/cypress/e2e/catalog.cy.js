@@ -384,6 +384,12 @@ describe('Accessible controls and modal interactions', () => {
     cy.focused().should('have.attr', 'aria-label', 'Maximum price')
     cy.press(Cypress.Keyboard.Keys.TAB)
     cy.focused().should('have.text', 'Close filters')
+    cy.get('[role="dialog"] input[type="search"]').should('have.value', 'Phone')
+    cy.location('search').should(search => {
+      const params = new URLSearchParams(search)
+      expect(params.has('minPrice')).to.equal(false)
+      expect(params.has('price')).to.equal(false)
+    })
     cy.press(Cypress.Keyboard.Keys.ESC)
     cy.get('[role="dialog"]').should('not.exist')
     cy.get('nav[aria-label="Main navigation" ]').should(nav => {
