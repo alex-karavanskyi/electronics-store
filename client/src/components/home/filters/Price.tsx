@@ -35,7 +35,9 @@ const Price: React.FC<PriceProps> = ({
         name === FilterName.MinPrice
           ? Math.max(min_price, Math.min(upper, Number(raw)))
           : Math.max(lower, Math.min(max_price, Number(raw)))
-      handleFilters(name, value)
+      // Tabbing through unchanged fields must not navigate or reset search drafts.
+      const currentValue = name === FilterName.MinPrice ? lower : upper
+      if (value !== currentValue) handleFilters(name, value)
     }
     setDraft(null)
   }

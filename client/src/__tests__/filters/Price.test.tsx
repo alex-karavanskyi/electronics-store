@@ -3,6 +3,27 @@ import Price from '@/components/home/filters/Price'
 import userEvent from '@testing-library/user-event'
 import { useState } from 'react'
 
+it('tabs through unchanged price fields without updating filters', async () => {
+  const handleFilters = jest.fn()
+  const user = userEvent.setup()
+  render(
+    <Price
+      price={100}
+      min_price={10}
+      max_price={100}
+      handleFilters={handleFilters}
+    />
+  )
+  screen.getByRole('spinbutton', { name: /Minimum price/ }).focus()
+  await user.tab()
+  expect(
+    screen.getByRole('spinbutton', { name: /Maximum price/ })
+  ).toHaveFocus()
+  await user.tab()
+  expect(screen.getByRole('slider', { name: 'Minimum price' })).toHaveFocus()
+  expect(handleFilters).not.toHaveBeenCalled()
+})
+
 it('provides editable bounds and two accessible slider handles', () => {
   const handleFilters = jest.fn()
   render(
